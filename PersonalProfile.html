@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Personal Profile Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #edf2f7, #f7fafc);
+      color: #2d3748;
+      font-size: 16px;
+    }
+
+    .header {
+      background:linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      border-bottom: 4px solid #2c5282;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .main-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 50px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .form-container,
+    .preview-container {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      padding: 35px;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      color: #2b6cb0;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #4a5568;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background-color: #f7fafc;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #2b6cb0;
+      box-shadow: 0 0 0 4px rgba(43, 108, 176, 0.15);
+      outline: none;
+      background: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background:linear-gradient(135deg, #4338ca, #0891b2);
+      transform: scale(1.02);
+    }
+
+    #preview-box {
+      background: #8fe4f3;
+      border: 1px solid #f0a75d;
+      border-radius: 10px;
+      padding: 20px;
+      min-height: 300px;
+      line-height: 1.6;
+    }
+
+    #preview-box p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    #preview-box p strong {
+      color: #2b6cb0;
+      margin-right: 8px;
+    }
+
+    @media (max-width: 850px) {
+      .main-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Smart Personal Profile Form</h1>
+    <p id="date-time"></p>
+  </header>
+
+  <main class="main-container">
+    <div class="form-container">
+      <div class="card">
+        <h2>Enter Your Details</h2>
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Name:" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="Enter Your Email:" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter Your Contact No:">
+          </div>
+          <div class="form-group">
+            <label for="bio">Short Bio</label>
+            <textarea id="bio" name="bio" placeholder="Write a short introduction..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="preview-container">
+      <div class="card">
+        <h2>Live Preview</h2>
+        <div id="preview-box">
+          <p><strong>Name:</strong> <span id="preview-name"></span></p>
+          <p><strong>Email:</strong> <span id="preview-email"></span></p>
+          <p><strong>Phone:</strong> <span id="preview-phone"></span></p>
+          <p><strong>Bio:</strong> <span id="preview-bio"></span></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const dateTimeElement = document.getElementById('date-time');
+    const profileForm = document.getElementById('profileForm');
+    const inputs = {
+      fullName: document.getElementById('fullName'),
+      email: document.getElementById('email'),
+      phone: document.getElementById('phone'),
+      bio: document.getElementById('bio')
+    };
+    const preview = {
+      fullName: document.getElementById('preview-name'),
+      email: document.getElementById('preview-email'),
+      phone: document.getElementById('preview-phone'),
+      bio: document.getElementById('preview-bio')
+    };
+
+    function updateDateTime() {
+      dateTimeElement.textContent = "Date & Time: " + new Date().toLocaleString();
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    function updatePreview() {
+      Object.keys(inputs).forEach(key => {
+        preview[key].textContent = inputs[key].value;
+      });
+    }
+    Object.values(inputs).forEach(input =>
+      input.addEventListener("input", updatePreview)
+    );
+    updatePreview();
+
+    profileForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!inputs.fullName.value.trim() || !inputs.email.value.trim()) {
+        alert("Please fill in all required fields (Full Name and Email).");
+      } else {
+        alert("Profile submitted successfully!");
+      }
+    });
+  </script>
+</body>
+</html>
